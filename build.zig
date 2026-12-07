@@ -1,9 +1,10 @@
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
+    if (b.option(bool, "source-only", "Expose source files without resolving SDK dependencies") orelse false) return;
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const sdk = b.dependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true });
+    const sdk = b.lazyDependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true }) orelse return;
     const module = b.addModule("ui_markup", .{ .root_source_file = b.path("src/ui_markup.zig"), .target = target, .optimize = optimize, .link_libc = false });
     module.addImport("ui_core", sdk.module("ui_core"));
     const test_mod = b.createModule(.{ .root_source_file = b.path("tests/ui_frontends_tests.zig"), .target = target, .optimize = optimize, .link_libc = false });
