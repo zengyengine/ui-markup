@@ -1,0 +1,6 @@
+name = "ui-markup"
+[integration]
+registration = "ui-frontend"
+module = "ui_markup"
+entry = "parseIntoTree"
+format = "markup"
