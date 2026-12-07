@@ -1,6 +1,9 @@
-# ui-markup
+# UI markup
 
-Official Zengy engine package. Source extraction and standalone SDK integration are in progress; no release is available yet.
+The optional frontend translates a small HTML-like markup vocabulary to UiTree. Access it through `zengy.ui.markup.parseIntoTree` or the manifest's `ui` path. It is not a web browser or complete CSS parser. No standalone official CLI installation is needed; use the SDK or matching runtime.
 
-- [Zengy Engine](https://github.com/zengyengine/zengy)
-- [Official package registry](https://github.com/zengyengine/registry)
+See [official package documentation](../../../docs/packages/official/ui-markup.md) and [package usage](../../../docs/packages/using-packages.md).
+
+## Migration status
+
+This is a source snapshot from the engine migration branch, not an independent package release. Standalone dependency wiring and compatibility tests must be completed before publishing.
