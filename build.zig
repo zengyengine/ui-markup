@@ -1,0 +1,15 @@
+const std = @import("std");
+
+pub fn build(b: *std.Build) void {
+    const target = b.standardTargetOptions(.{});
+    const optimize = b.standardOptimizeOption(.{});
+    const sdk = b.dependency("zengy", .{ .target = target, .optimize = optimize, .@"sdk-only" = true });
+    const module = b.addModule("ui_markup", .{ .root_source_file = b.path("src/ui_markup.zig"), .target = target, .optimize = optimize, .link_libc = false });
+    module.addImport("ui_core", sdk.module("ui_core"));
+    const test_mod = b.createModule(.{ .root_source_file = b.path("tests/ui_frontends_tests.zig"), .target = target, .optimize = optimize, .link_libc = false });
+    test_mod.addImport("ui_markup", module);
+    test_mod.addImport("ui_core", sdk.module("ui_core"));
+    const unit_tests = b.addTest(.{ .root_module = test_mod });
+    const test_step = b.step("test", "Run package tests");
+    test_step.dependOn(&b.addRunArtifact(unit_tests).step);
+}
