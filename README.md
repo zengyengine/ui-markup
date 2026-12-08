@@ -1,9 +1,15 @@
 # UI markup
 
-The optional frontend translates a small HTML-like markup vocabulary to UiTree. Access it through `zengy.ui.markup.parseIntoTree` or the manifest's `ui` path. It is not a web browser or complete CSS parser. No standalone official CLI installation is needed; use the SDK or matching runtime.
+The optional UI frontend translates a small HTML-like markup vocabulary into UiTree. It is not a web browser or a full CSS parser. The SDK's UI core is independent of this provider. Use the external package's public API for custom Zig integration.
 
-See [official package documentation](../../../docs/packages/official/ui-markup.md) and [package usage](../../../docs/packages/using-packages.md).
+## Published release and installation
 
-## Migration status
+[v0.1.0](https://github.com/zengyengine/ui-markup/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0. From a compatible managed game:
 
-This is a source snapshot from the engine migration branch, not an independent package release. Standalone dependency wiring and compatibility tests must be completed before publishing.
+```sh
+zengy add ui-markup
+```
+
+Select the UI document using the supported manifest and frontend contract.
+
+Managed projects generate provider composition; custom unmanaged applications wire their own dependencies. Consult the [registry](https://github.com/zengyengine/registry), [official documentation](https://github.com/zengyengine/website/blob/main/content/docs/packages/official/ui-markup.md) and [package usage](https://github.com/zengyengine/website/blob/main/content/docs/packages/using-packages.md). Run the standalone tests against the SDK pin in build.zig.zon. Published tags remain immutable.
