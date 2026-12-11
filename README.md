@@ -4,7 +4,7 @@ The optional UI frontend translates a small HTML-like markup vocabulary into UiT
 
 ## Published release and installation
 
-[v0.1.0](https://github.com/zengyengine/ui-markup/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0. From a compatible managed game:
+[v0.1.0](https://github.com/zengyengine/ui-markup/releases/tag/v0.1.0) is published for Zengy SDK v0.3.0; 0.2.0 targets SDK 0.4 (`engine = "^0.4.0"`) and is not yet published. From a compatible managed game:
 
 ```sh
 zengy add ui-markup
